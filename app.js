@@ -20,9 +20,17 @@ const escapeHtml = (value = '') => String(value)
   .replaceAll('"', '&quot;')
   .replaceAll("'", '&#039;');
 
+const warnedHighlights = new Set();
+
 function renderHighlightedText(value, highlights = []) {
   const terms = [...new Set(highlights.filter(term => typeof term === 'string' && term.length))]
     .sort((a, b) => b.length - a.length);
+  for (const term of terms) {
+    if (!value.includes(term) && !warnedHighlights.has(term)) {
+      warnedHighlights.add(term);
+      console.warn(`Highlight not found in card text: ${term}`);
+    }
+  }
   if (!terms.length) return escapeHtml(value);
 
   const alternatives = terms.map(term => term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
@@ -141,8 +149,13 @@ function loadSubjectPreferences(subject) {
   buildDeck();
 }
 
+const normalizeSearch = (value = '') => String(value)
+  .replace(/[«»“”„‹›"'‘’‚`´]/g, '')
+  .trim()
+  .toLocaleLowerCase();
+
 function buildDeck() {
-  const query = state.query.trim().toLocaleLowerCase();
+  const query = normalizeSearch(state.query);
   state.deck = state.subject.modules.flatMap(module =>
     module.submodules
       .filter(submodule => state.selectedSubmodules.has(submodule.id))
@@ -160,7 +173,7 @@ function buildDeck() {
       text(card.explanation),
       card.explanation.en,
       card.explanation.es
-    ].join(' ').toLocaleLowerCase().includes(query);
+    ].map(normalizeSearch).join(' ').includes(query);
   });
   state.currentIndex = Math.min(state.currentIndex, Math.max(0, state.deck.length - 1));
   state.flipped = false;
@@ -197,8 +210,8 @@ function render() {
         </div>
         <div class="overall-progress">
           <span>${t.allProgress}</span>
-          <strong>${allKnownCount()} <small>/ ${allCardCount()}</small></strong>
-          <div class="progress-track"><i style="width:${allCardCount() ? Math.round(allKnownCount() / allCardCount() * 100) : 0}%"></i></div>
+          <strong id="overall-known-count">${allKnownCount()} <small>/ ${allCardCount()}</small></strong>
+          <div class="progress-track"><i id="overall-progress-bar" style="width:${allCardCount() ? Math.round(allKnownCount() / allCardCount() * 100) : 0}%"></i></div>
         </div>
       </section>
       <div class="workspace">
@@ -251,6 +264,15 @@ function allCardCount() {
 
 function allKnownCount() {
   return allCards().filter(card => state.known.has(card.id)).length;
+}
+
+function updateOverallProgress() {
+  const known = allKnownCount();
+  const total = allCardCount();
+  const count = document.querySelector('#overall-known-count');
+  const bar = document.querySelector('#overall-progress-bar');
+  if (count) count.innerHTML = `${known} <small>/ ${total}</small>`;
+  if (bar) bar.style.width = `${total ? Math.round(known / total * 100) : 0}%`;
 }
 
 function renderModuleSelection() {
@@ -321,6 +343,7 @@ function renderCard() {
   const progress = document.querySelector('#selection-progress');
   if (knownCount) knownCount.textContent = `${knownInDeck}/${deckSize}`;
   if (progress) progress.style.width = `${deckSize ? Math.round(knownInDeck / deckSize * 100) : 0}%`;
+  updateOverallProgress();
 
   if (!deckSize) {
     const title = state.query ? t.noResults : t.emptyTitle;
@@ -394,7 +417,8 @@ function bindShellEvents() {
     button.addEventListener('click', () => {
       state.language = button.dataset.language;
       localStorage.setItem('study-language', state.language);
-      buildDeck();
+      // Keep deck order, current card, flip state, search and filters:
+      // cards carry both languages, so only the shell needs re-rendering.
       render();
     });
   });
