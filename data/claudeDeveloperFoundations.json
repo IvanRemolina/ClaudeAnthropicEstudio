@@ -40,6 +40,30 @@
                       "techo fijo"
                     ]
                   }
+                },
+                {
+                  "id": "card-157",
+                  "concept": {
+                    "en": "Token counting and model migration budgets",
+                    "es": "Recuento de tokens y presupuestos al migrar de modelo"
+                  },
+                  "explanation": {
+                    "en": "Use the token-counting endpoint for the actual model and input, including tools and documents. When migrating, repeat the measurements: tokenizer and supported parameters may differ. Recheck context fit, max_tokens, throughput and cost using the same representative cases rather than copying budgets from the old model.",
+                    "es": "Usa el endpoint de recuento de tokens para el modelo y entrada reales, incluidas herramientas y documentos. Al migrar, repite las mediciones: el tokenizador y los parámetros admitidos pueden cambiar. Revisa ventana de contexto, max_tokens, rendimiento y coste con los mismos casos representativos en vez de copiar presupuestos del modelo anterior."
+                  },
+                  "source": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+                  "highlights": {
+                    "en": [
+                      "actual model and input",
+                      "repeat the measurements",
+                      "same representative cases"
+                    ],
+                    "es": [
+                      "modelo y entrada reales",
+                      "repite las mediciones",
+                      "mismos casos representativos"
+                    ]
+                  }
                 }
               ]
             },
@@ -156,20 +180,20 @@
                     "es": "Niveles de modelos Claude: Fable, Opus, Sonnet y Haiku"
                   },
                   "explanation": {
-                    "en": "Four tiers trade off cost, latency and capability. Sonnet is the balanced production default; Haiku prioritises speed and cost within its capability envelope; Opus handles demanding work above Sonnet; Fable is the most capable tier for the hardest reasoning, coding and agentic work.",
-                    "es": "Cuatro niveles equilibran coste, latencia y capacidad. Sonnet es la opción equilibrada predeterminada para producción; Haiku prioriza velocidad y coste dentro de sus capacidades; Opus aborda trabajo más exigente que Sonnet; Fable es el nivel más capaz para el razonamiento, la programación y el trabajo con agentes más difíciles."
+                    "en": "For the four general-purpose tiers in this course, capability generally increases Haiku → Sonnet → Opus → Fable. Haiku prioritises speed and cost; Sonnet balances production quality and cost; Opus tackles demanding work; Fable handles the hardest reasoning and long-horizon agentic tasks. Do not assume every generation or specialised model follows a universal ranking; check availability and evals.",
+                    "es": "En los cuatro niveles de propósito general del curso, la capacidad suele aumentar Haiku → Sonnet → Opus → Fable. Haiku prioriza velocidad y coste; Sonnet equilibra calidad y coste en producción; Opus aborda trabajo exigente; Fable resuelve las tareas de razonamiento y agentes de largo recorrido más difíciles. No presupongas una clasificación universal entre generaciones o modelos especializados; comprueba disponibilidad y evals."
                   },
-                  "source": "https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/mso-foundations/486742/scorm/1zuxexjatih0p",
+                  "source": "https://platform.claude.com/docs/en/models/overview",
                   "highlights": {
                     "en": [
-                      "Sonnet is the balanced production default",
-                      "Haiku prioritises speed and cost",
-                      "Fable is the most capable tier"
+                      "Haiku → Sonnet → Opus → Fable",
+                      "balances production quality and cost",
+                      "check availability and evals"
                     ],
                     "es": [
-                      "opción equilibrada predeterminada",
-                      "Haiku prioriza velocidad y coste",
-                      "Fable es el nivel más capaz"
+                      "Haiku → Sonnet → Opus → Fable",
+                      "equilibra calidad y coste",
+                      "comprueba disponibilidad y evals"
                     ]
                   }
                 },
@@ -196,6 +220,30 @@
                       "baja a Haiku solo si un eval confirma"
                     ]
                   }
+                },
+                {
+                  "id": "card-190",
+                  "concept": {
+                    "en": "Compare models and effort using the same eval",
+                    "es": "Comparar modelos y effort con el mismo eval"
+                  },
+                  "explanation": {
+                    "en": "Compare candidate configurations on the same held-out inputs, grading rubric and workload distribution. Measure quality, p95 latency (95% of requests finish within it), and cost per successful task. A high-effort Sonnet can outperform a low-effort Opus on some tasks; choose by evidence rather than tier labels.",
+                    "es": "Compara configuraciones con las mismas entradas reservadas, rúbrica y distribución de trabajo. Mide calidad, latencia p95 (el 95% de las solicitudes termina dentro de ese tiempo) y coste por tarea exitosa. Un Sonnet con effort alto puede superar a un Opus con effort bajo en algunas tareas; elige por evidencia, no por el nombre del nivel."
+                  },
+                  "source": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+                  "highlights": {
+                    "en": [
+                      "same held-out inputs",
+                      "p95 latency",
+                      "cost per successful task"
+                    ],
+                    "es": [
+                      "mismas entradas reservadas",
+                      "latencia p95",
+                      "coste por tarea exitosa"
+                    ]
+                  }
                 }
               ]
             },
@@ -213,20 +261,44 @@
                     "es": "«Adaptive thinking» y effort: cuándo compensa razonar"
                   },
                   "explanation": {
-                    "en": "Model choice and reasoning are separate decisions; reasoning is configured per call. With adaptive thinking, the model decides when and how much to think, tuned by effort rather than a fixed token budget; budget_tokens is deprecated and returns 400 on the newest generations. Reasoning pays on hard multi-step problems and is wasted on lookups and classification. Thinking is omitted by default; request summarized display to show it. The hardest tasks pair a capable model with higher effort.",
-                    "es": "Modelo y razonamiento son decisiones separadas; este se configura por llamada. Con adaptive thinking, el modelo decide cuándo y cuánto razonar según effort, no un presupuesto fijo de «tokens»; budget_tokens está obsoleto y devuelve 400 en generaciones recientes. Compensa en problemas de varios pasos y se desperdicia en consultas y clasificación. El contenido se omite por defecto; pide «summarized display» para mostrarlo. Lo más difícil pide un modelo capaz con effort alto."
+                    "en": "Model selection and thinking are separate choices. Adaptive thinking lets Claude choose when and how deeply to reason; effort guides total work, including reasoning, tool use and response detail, not just visible length. Higher effort may increase cost and latency, without changing the model. Manual budget_tokens is legacy and unsupported on some newer models; verify capabilities.",
+                    "es": "Elegir modelo y razonamiento son decisiones separadas. Adaptive thinking permite a Claude decidir cuándo y cuánto razonar; effort orienta el trabajo total, incluido razonamiento, herramientas y detalle de respuesta, no solo su longitud visible. Más effort puede aumentar coste y latencia sin cambiar de modelo. El budget_tokens manual es heredado y no se admite en algunos modelos nuevos; comprueba las capacidades."
                   },
-                  "source": "https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/mso-foundations/486742/scorm/1zuxexjatih0p",
+                  "source": "https://platform.claude.com/docs/en/build-with-claude/thinking",
                   "highlights": {
                     "en": [
-                      "separate decisions",
-                      "effort rather than a fixed token budget",
-                      "wasted on lookups and classification"
+                      "separate choices",
+                      "guides total work",
+                      "without changing the model"
                     ],
                     "es": [
                       "decisiones separadas",
-                      "effort, no un presupuesto fijo de «tokens»",
-                      "se desperdicia en consultas y clasificación"
+                      "orienta el trabajo total",
+                      "sin cambiar de modelo"
+                    ]
+                  }
+                },
+                {
+                  "id": "card-156",
+                  "concept": {
+                    "en": "Fast mode is a speed-price trade-off, not lower effort",
+                    "es": "Fast mode: velocidad a cambio de precio, no menos effort"
+                  },
+                  "explanation": {
+                    "en": "Fast mode increases output throughput on supported models at a premium rate. It does not select a smaller model or deliberately lower reasoning effort. Streaming improves time to first visible output, effort changes work, and model selection changes capability. Choose based on measured latency and cost; check availability.",
+                    "es": "Fast mode aumenta la velocidad de generación en modelos compatibles a un precio superior. No selecciona un modelo menor ni reduce deliberadamente effort. Streaming mejora el tiempo hasta la primera salida visible, effort cambia el trabajo y elegir modelo cambia la capacidad. Decide según latencia y coste medidos; comprueba disponibilidad."
+                  },
+                  "source": "https://platform.claude.com/docs/en/build-with-claude/fast-mode",
+                  "highlights": {
+                    "en": [
+                      "premium rate",
+                      "does not select a smaller model",
+                      "Streaming improves"
+                    ],
+                    "es": [
+                      "precio superior",
+                      "No selecciona un modelo menor",
+                      "Streaming mejora"
                     ]
                   }
                 }
@@ -326,6 +398,30 @@
                       "capa fina de conveniencia",
                       "misma API REST y el mismo modelo",
                       "reintentos y análisis de respuestas"
+                    ]
+                  }
+                },
+                {
+                  "id": "card-155",
+                  "concept": {
+                    "en": "Messages API is stateless; your application owns history",
+                    "es": "Messages API sin estado: tu aplicación conserva el historial"
+                  },
+                  "explanation": {
+                    "en": "Each Messages API request includes the model, max_tokens and relevant messages. It does not resume a prior conversation automatically. Store history outside the process, keyed by conversation and tenant, and send the relevant state on every turn. Any backend replica can then serve the next request; do not confuse this with a managed agent session.",
+                    "es": "Cada solicitud a Messages API incluye modelo, max_tokens y mensajes pertinentes. No reanuda automáticamente una conversación previa. Guarda el historial fuera del proceso, por conversación y cliente, y envía el estado relevante en cada turno. Así cualquier réplica del backend puede atender la siguiente petición; no lo confundas con una sesión de agente gestionada."
+                  },
+                  "source": "https://platform.claude.com/docs/en/api/messages/create",
+                  "highlights": {
+                    "en": [
+                      "does not resume",
+                      "outside the process",
+                      "Any backend replica"
+                    ],
+                    "es": [
+                      "No reanuda automáticamente",
+                      "fuera del proceso",
+                      "cualquier réplica"
                     ]
                   }
                 }
@@ -468,20 +564,20 @@
                     "es": "Las etiquetas XML separan instrucciones y datos"
                   },
                   "explanation": {
-                    "en": "Use descriptive XML tags when a prompt mixes instructions with input data, code or documentation, wrapping each part so Claude cannot confuse data with instructions. Tag names need not be official XML names; clear names matching the content work best. The same consistent structure separates few-shot examples from the real input.",
-                    "es": "Usa etiquetas XML descriptivas cuando un «prompt» mezcle instrucciones con datos, código o documentación, delimitando cada parte para que Claude no confunda datos con instrucciones. Los nombres no tienen que ser oficiales de XML; funcionan mejor los claros y acordes al contenido. La misma estructura coherente separa los ejemplos «few-shot» de la entrada real."
+                    "en": "XML tags help distinguish instructions, examples and untrusted data. Use descriptive names and consistent boundaries; escape or encode untrusted content when constructing the prompt. Tags improve interpretation, but are not a security boundary: still validate tool inputs, restrict permissions and enforce sensitive actions in code.",
+                    "es": "Las etiquetas XML ayudan a distinguir instrucciones, ejemplos y datos no fiables. Usa nombres descriptivos y límites coherentes; escapa o codifica contenido no fiable al construir el prompt. Las etiquetas mejoran la interpretación, pero no son una barrera de seguridad: valida entradas de herramientas, restringe permisos y controla las acciones sensibles mediante código."
                   },
                   "source": "https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use/486743/scorm/3k33sihfb1tww",
                   "highlights": {
                     "en": [
-                      "cannot confuse data with instructions",
-                      "need not be official XML names",
-                      "separates few-shot examples"
+                      "untrusted data",
+                      "not a security boundary",
+                      "enforce sensitive actions in code"
                     ],
                     "es": [
-                      "no confunda datos con instrucciones",
-                      "no tienen que ser oficiales de XML",
-                      "separa los ejemplos «few-shot»"
+                      "datos no fiables",
+                      "no son una barrera de seguridad",
+                      "acciones sensibles mediante código"
                     ]
                   }
                 },
@@ -726,20 +822,20 @@
                     "es": "Ciclo de «tool use»: Claude elige y tu código ejecuta"
                   },
                   "explanation": {
-                    "en": "Claude does not run tools. It reads your tool definitions, decides which fits, and tells your application what to call with which inputs; your application executes it, returns the result, and Claude continues from that result. Tool selection is driven almost entirely by what you wrote in the schema.",
-                    "es": "Claude no ejecuta herramientas. Lee sus definiciones, decide cuál encaja e indica a tu aplicación qué llamar y con qué entradas; tu aplicación lo ejecuta, devuelve el resultado y Claude continúa desde él. La selección depende casi por completo de lo que escribiste en el esquema."
+                    "en": "For client tools, Claude returns a tool request with arguments; your application or harness executes it and sends the result back. Server tools are different: the provider executes them. Clear names, descriptions and schemas guide selection, but system instructions, context and tool_choice can also affect it.",
+                    "es": "Con herramientas del cliente, Claude devuelve una solicitud de herramienta con argumentos; tu aplicación o harness la ejecuta y devuelve el resultado. Las herramientas del servidor son distintas: las ejecuta el proveedor. Nombres, descripciones y esquemas claros guían la selección, pero también influyen las instrucciones, el contexto y tool_choice."
                   },
-                  "source": "https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use/486743/scorm/3k33sihfb1tww",
+                  "source": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
                   "highlights": {
                     "en": [
-                      "Claude does not run tools",
-                      "your application executes it",
-                      "driven almost entirely"
+                      "client tools",
+                      "provider executes them",
+                      "tool_choice"
                     ],
                     "es": [
-                      "Claude no ejecuta herramientas",
-                      "tu aplicación lo ejecuta",
-                      "depende casi por completo"
+                      "herramientas del cliente",
+                      "las ejecuta el proveedor",
+                      "tool_choice"
                     ]
                   }
                 },
@@ -862,6 +958,78 @@
                       "aplazar la carga de definiciones"
                     ]
                   }
+                },
+                {
+                  "id": "card-163",
+                  "concept": {
+                    "en": "Tool arguments: valid type can still be the wrong value",
+                    "es": "Argumentos de herramienta: tipo válido, valor equivocado"
+                  },
+                  "explanation": {
+                    "en": "A string schema alone cannot distinguish an order ID from a customer name. Describe the identifier, include a valid example and instruct the model to request it when missing. Return a structured error describing the expected input. Forcing tool_choice does not fix a wrong argument; validate authorization separately.",
+                    "es": "Un esquema string por sí solo no distingue un ID de pedido del nombre de un cliente. Describe el identificador, incluye un ejemplo válido e indica que debe pedirlo si falta. Devuelve un error estructurado que explique la entrada esperada. Forzar tool_choice no corrige un argumento erróneo; valida autorización por separado."
+                  },
+                  "source": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+                  "highlights": {
+                    "en": [
+                      "valid example",
+                      "structured error",
+                      "does not fix a wrong argument"
+                    ],
+                    "es": [
+                      "ejemplo válido",
+                      "error estructurado",
+                      "no corrige un argumento erróneo"
+                    ]
+                  }
+                },
+                {
+                  "id": "card-164",
+                  "concept": {
+                    "en": "Tool response shaping and useful errors",
+                    "es": "Dar forma al resultado de herramientas y errores útiles"
+                  },
+                  "explanation": {
+                    "en": "Return the minimum actionable fields, stable IDs and pagination or summaries for large results. A tool should distinguish success, empty results and failures; an error should tell the agent what can be corrected without exposing secrets. Smaller tool results reduce context cost and ambiguity, but do not discard evidence needed for the task.",
+                    "es": "Devuelve los campos útiles mínimos, IDs estables y paginación o resúmenes para resultados grandes. Una herramienta debe distinguir éxito, resultado vacío y fallo; el error indica qué puede corregir el agente sin exponer secretos. Resultados menores reducen coste de contexto y ambigüedad, pero no elimines evidencia necesaria para la tarea."
+                  },
+                  "source": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+                  "highlights": {
+                    "en": [
+                      "minimum actionable fields",
+                      "success, empty results and failures",
+                      "without exposing secrets"
+                    ],
+                    "es": [
+                      "campos útiles mínimos",
+                      "éxito, resultado vacío y fallo",
+                      "sin exponer secretos"
+                    ]
+                  }
+                },
+                {
+                  "id": "card-165",
+                  "concept": {
+                    "en": "Parallel tool calls and dependency ordering",
+                    "es": "Llamadas paralelas a herramientas y orden de dependencias"
+                  },
+                  "explanation": {
+                    "en": "A model can request multiple independent tools in one turn. Run independent operations concurrently if safe, and send their results paired with their IDs in the next user message. If tool B requires data from tool A, execute A first. Never execute an incomplete streamed argument or parallelize conflicting writes without isolation.",
+                    "es": "Un modelo puede pedir varias herramientas independientes en un turno. Ejecuta las operaciones independientes en paralelo si es seguro y envía sus resultados emparejados por ID en el siguiente mensaje user. Si B necesita datos de A, ejecuta A primero. Nunca ejecutes argumentos incompletos del streaming ni escrituras conflictivas en paralelo sin aislamiento."
+                  },
+                  "source": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+                  "highlights": {
+                    "en": [
+                      "independent tools",
+                      "paired with their IDs",
+                      "requires data from tool A"
+                    ],
+                    "es": [
+                      "herramientas independientes",
+                      "emparejados por ID",
+                      "necesita datos de A"
+                    ]
+                  }
                 }
               ]
             },
@@ -879,20 +1047,20 @@
                     "es": "El «streaming» reensambla eventos; los turnos parciales se descartan"
                   },
                   "explanation": {
-                    "en": "Streaming sends events as the message is built; your code accumulates deltas and reassembles the final blocks, owning assembly. If the stream drops mid-block, discard the partial assistant turn: a half-written tool_use in history makes the next request fail validation, the error pointing at the next turn. Commit the turn only once the stream completes (message_stop); a loop that merely ended is not proof of completion.",
-                    "es": "El «streaming» envía eventos mientras se construye el mensaje; tu código acumula los fragmentos y reensambla los bloques finales, asumiendo el ensamblaje. Si el flujo se corta a mitad de bloque, descarta el turno parcial del asistente: un tool_use a medias en el historial hace fallar la validación de la siguiente solicitud, con el error apuntando al turno siguiente. Guarda el turno solo cuando el flujo se completa (message_stop); que el bucle termine no prueba que esté completo."
+                    "en": "Reassemble streaming content blocks by index. content_block_stop ends one block, not the response; message_delta carries stop_reason and message_stop ends the message. An interrupted or truncated response must not be presented as complete. Never commit an incomplete tool_use to history or execute its partial arguments; handle refusal and max_tokens explicitly.",
+                    "es": "Reensambla los bloques del streaming por índice. content_block_stop termina un bloque, no la respuesta; message_delta contiene stop_reason y message_stop termina el mensaje. Una respuesta interrumpida o truncada no debe presentarse como completa. Nunca guardes un tool_use incompleto en el historial ni ejecutes sus argumentos parciales; gestiona refusal y max_tokens explícitamente."
                   },
-                  "source": "https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use/486743/scorm/3k33sihfb1tww",
+                  "source": "https://platform.claude.com/docs/en/build-with-claude/streaming",
                   "highlights": {
                     "en": [
-                      "accumulates deltas",
-                      "discard the partial assistant turn",
-                      "only once the stream completes (message_stop)"
+                      "content_block_stop ends one block",
+                      "message_delta carries stop_reason",
+                      "message_stop ends the message"
                     ],
                     "es": [
-                      "acumula los fragmentos",
-                      "descarta el turno parcial del asistente",
-                      "solo cuando el flujo se completa (message_stop)"
+                      "content_block_stop termina un bloque",
+                      "message_delta contiene stop_reason",
+                      "message_stop termina el mensaje"
                     ]
                   }
                 }
@@ -1048,6 +1216,54 @@
                       "no heredan historial, «skills» ni contexto"
                     ]
                   }
+                },
+                {
+                  "id": "card-166",
+                  "concept": {
+                    "en": "Grounding: cite evidence and say not found",
+                    "es": "Grounding: citar evidencia y decir que no se encuentra"
+                  },
+                  "explanation": {
+                    "en": "Supply relevant documents with identifiable sources; instruct Claude to base factual claims on them and say not found when evidence is absent. Use the citations feature where supported, and validate citations for sensitive decisions. A plausible answer or a citation alone does not establish that the source supports the claim.",
+                    "es": "Proporciona documentos relevantes con fuentes identificables; indica a Claude que base las afirmaciones en ellos y diga que no se encuentra la respuesta cuando falte evidencia. Usa la función de citas cuando se admita y verifica las citas en decisiones sensibles. Una respuesta plausible o una cita por sí sola no demuestra que la fuente respalde la afirmación."
+                  },
+                  "source": "https://platform.claude.com/docs/en/build-with-claude/citations",
+                  "highlights": {
+                    "en": [
+                      "identifiable sources",
+                      "not found",
+                      "validate citations"
+                    ],
+                    "es": [
+                      "fuentes identificables",
+                      "no se encuentra la respuesta",
+                      "verifica las citas"
+                    ]
+                  }
+                },
+                {
+                  "id": "card-167",
+                  "concept": {
+                    "en": "Full document context vs retrieval vs global summarization",
+                    "es": "Contexto documental completo, retrieval y resumen global"
+                  },
+                  "explanation": {
+                    "en": "For a small stable corpus, supplying full context may be simpler. For large or frequently changing collections, retrieve relevant passages and disclose scope; use semantic and lexical search as appropriate. For a required whole-document summary, process all sections and combine results. Do not silently truncate or claim to have read omitted passages.",
+                    "es": "Para un corpus pequeño y estable, enviar todo el contexto puede ser más sencillo. Para colecciones grandes o cambiantes, recupera fragmentos relevantes e informa del alcance; combina búsqueda semántica y léxica cuando convenga. Si se requiere un resumen global, procesa todas las secciones y combina resultados. No trunques en silencio ni afirmes haber leído fragmentos omitidos."
+                  },
+                  "source": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+                  "highlights": {
+                    "en": [
+                      "small stable corpus",
+                      "retrieve relevant passages",
+                      "whole-document summary"
+                    ],
+                    "es": [
+                      "corpus pequeño y estable",
+                      "recupera fragmentos relevantes",
+                      "resumen global"
+                    ]
+                  }
                 }
               ]
             },
@@ -1089,20 +1305,20 @@
                     "es": "Tres vías de integración según quién posee el entorno de ejecución"
                   },
                   "explanation": {
-                    "en": "Raw Messages API loop: your code runs every iteration and owns loop, tools, context, retries and exit conditions — maximum control. Claude Agent SDK (@anthropic-ai/claude-agent-sdk / claude-agent-sdk): a managed runtime runs the loop in your process, while your code still executes tools; distinct from the thin Anthropic SDK, which does not run an agent loop. Claude Managed Agents (public beta): Anthropic runs loop and sandbox; you send events, stream results via SSE.",
-                    "es": "Bucle propio sobre Messages API: tu código ejecuta cada iteración, posee bucle, herramientas, contexto, reintentos y salida: control máximo. Claude Agent SDK (@anthropic-ai/claude-agent-sdk / claude-agent-sdk): un entorno gestionado ejecuta el bucle en tu proceso, y tu código sigue ejecutando las herramientas; distinto del SDK ligero de Anthropic, que no ejecuta bucle de agente. Claude Managed Agents (beta pública): Anthropic ejecuta bucle y «sandbox»; envías eventos, recibes resultados por SSE."
+                    "en": "The Messages API leaves the agent loop, tools, context and termination to your code. Claude Agent SDK supplies the harness and runs in your deployment. Claude Managed Agents can supply the loop and cloud sandbox; it also supports self-hosted sandboxes for tool execution. These are separate ownership decisions, not differences in the underlying model.",
+                    "es": "Messages API deja el bucle, herramientas, contexto y finalización en tu código. Claude Agent SDK aporta el harness y se ejecuta en tu despliegue. Claude Managed Agents puede aportar el bucle y sandbox en la nube; también admite sandboxes autohospedados para ejecutar herramientas. Son decisiones de responsabilidad separadas, no diferencias del modelo subyacente."
                   },
-                  "source": "https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use/486743/scorm/3k33sihfb1tww",
+                  "source": "https://platform.claude.com/docs/en/managed-agents/choosing-an-environment",
                   "highlights": {
                     "en": [
-                      "maximum control",
-                      "your code still executes tools",
-                      "Anthropic runs loop and sandbox"
+                      "your code",
+                      "supplies the harness",
+                      "self-hosted sandboxes"
                     ],
                     "es": [
-                      "control máximo",
-                      "tu código sigue ejecutando las herramientas",
-                      "Anthropic ejecuta bucle y «sandbox»"
+                      "tu código",
+                      "aporta el harness",
+                      "sandboxes autohospedados"
                     ]
                   }
                 },
@@ -1113,20 +1329,20 @@
                     "es": "Elegir la vía por despliegue, cumplimiento, PHI y ZDR"
                   },
                   "explanation": {
-                    "en": "Choose by deployment and compliance constraints, not fastest prototype. Managed Agents suit long-running work, defining model, prompt, tools, MCP servers and skills once by agent ID, but Anthropic running loop and sandbox must fit your data constraints: verify PHI and zero-data-retention (ZDR) eligibility before sending regulated data. If execution or data must stay in your environment, the raw API loop or Agent SDK in your process keeps that control.",
-                    "es": "Elige por despliegue y cumplimiento, no por el prototipo más rápido. Managed Agents encaja en trabajo largo, definiendo modelo, «prompt», herramientas, servidores MCP y «skills» una vez por ID de agente, pero que Anthropic ejecute bucle y «sandbox» debe encajar con tus datos: verifica la elegibilidad PHI y de retención cero (ZDR) antes de enviar datos regulados. Si la ejecución o los datos deben quedarse en tu entorno, el bucle propio sobre la API o Agent SDK en tu proceso mantienen ese control."
+                    "en": "Choose runtime by control and compliance. With Managed Agents and a self-hosted sandbox, the provider may run the loop while your infrastructure runs local tools. If the harness itself must remain under your control, consider Agent SDK or your own loop. Tool location does not guarantee inference or data stays in your network; check data flows, PHI, residency and ZDR separately.",
+                    "es": "Elige el entorno por control y cumplimiento. Con Managed Agents y un sandbox autohospedado, el proveedor puede ejecutar el bucle mientras tu infraestructura ejecuta las herramientas locales. Si también debes controlar el harness, considera Agent SDK o tu propio bucle. La ubicación de las herramientas no garantiza que la inferencia o los datos permanezcan en tu red; comprueba flujos de datos, PHI, residencia y ZDR por separado."
                   },
-                  "source": "https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-grade-prompting-agents-tool-use/486743/scorm/3k33sihfb1tww",
+                  "source": "https://platform.claude.com/docs/en/managed-agents/choosing-an-environment",
                   "highlights": {
                     "en": [
-                      "not fastest prototype",
-                      "verify PHI and zero-data-retention (ZDR)",
-                      "must stay in your environment"
+                      "self-hosted sandbox",
+                      "harness itself",
+                      "check data flows"
                     ],
                     "es": [
-                      "no por el prototipo más rápido",
-                      "verifica la elegibilidad PHI",
-                      "deben quedarse en tu entorno"
+                      "sandbox autohospedado",
+                      "controlar el harness",
+                      "comprueba flujos de datos"
                     ]
                   }
                 },
@@ -1177,6 +1393,126 @@
                       "radio de impacto de producción"
                     ]
                   }
+                },
+                {
+                  "id": "card-158",
+                  "concept": {
+                    "en": "Workflow patterns: chaining, routing and parallelization",
+                    "es": "Patrones de workflow: encadenamiento, enrutamiento y paralelización"
+                  },
+                  "explanation": {
+                    "en": "Chaining uses known sequential stages, such as draft then review. Routing classifies the request and selects a specialised path. Parallelization runs independent sections or multiple votes concurrently. Use code-controlled flow when the steps are predictable; parallel work that modifies the same state needs coordination or isolation.",
+                    "es": "Chaining usa etapas secuenciales conocidas, como redactar y después revisar. Routing clasifica la solicitud y elige una ruta especializada. Parallelization ejecuta secciones independientes o varias votaciones a la vez. Usa flujo controlado por código si los pasos son previsibles; trabajos paralelos que modifican el mismo estado requieren coordinación o aislamiento."
+                  },
+                  "source": "https://www.anthropic.com/research/building-effective-agents",
+                  "highlights": {
+                    "en": [
+                      "known sequential stages",
+                      "specialised path",
+                      "independent sections"
+                    ],
+                    "es": [
+                      "etapas secuenciales conocidas",
+                      "ruta especializada",
+                      "secciones independientes"
+                    ]
+                  }
+                },
+                {
+                  "id": "card-159",
+                  "concept": {
+                    "en": "Orchestrator-workers vs evaluator-optimizer",
+                    "es": "Orchestrator-workers frente a evaluator-optimizer"
+                  },
+                  "explanation": {
+                    "en": "An orchestrator decomposes a task into subtasks discovered at runtime, delegates them and integrates findings. Evaluator-optimizer instead drafts, evaluates against clear criteria and revises until a threshold or budget is reached. A fixed sequence is simpler when decomposition and iteration are unnecessary.",
+                    "es": "Un orquestador divide una tarea en subtareas descubiertas durante la ejecución, las delega e integra conclusiones. Evaluator-optimizer, en cambio, redacta, evalúa con criterios claros y revisa hasta alcanzar un umbral o presupuesto. Una secuencia fija es más sencilla si no necesitas descomposición ni iteración."
+                  },
+                  "source": "https://www.anthropic.com/research/building-effective-agents",
+                  "highlights": {
+                    "en": [
+                      "discovered at runtime",
+                      "evaluates against clear criteria",
+                      "threshold or budget"
+                    ],
+                    "es": [
+                      "durante la ejecución",
+                      "criterios claros",
+                      "umbral o presupuesto"
+                    ]
+                  }
+                },
+                {
+                  "id": "card-160",
+                  "concept": {
+                    "en": "Choosing an agent framework or a custom loop",
+                    "es": "Elegir un framework de agentes o un bucle propio"
+                  },
+                  "explanation": {
+                    "en": "Frameworks provide orchestration, state and reusable controls, not a more capable model. Choose one only if its control flow accommodates required approvals, spending limits, observability and recovery. Language familiarity is secondary to these architectural requirements. A small custom loop is better if the abstraction forces constant workarounds.",
+                    "es": "Los frameworks aportan orquestación, estado y controles reutilizables, no un modelo más capaz. Elige uno si su flujo admite las aprobaciones, límites de gasto, observabilidad y recuperación requeridos. Conocer el lenguaje es secundario frente a estos requisitos de arquitectura. Un bucle propio pequeño es mejor si debes sortear constantemente la abstracción."
+                  },
+                  "source": "https://www.anthropic.com/research/building-effective-agents",
+                  "highlights": {
+                    "en": [
+                      "not a more capable model",
+                      "control flow",
+                      "architectural requirements"
+                    ],
+                    "es": [
+                      "no un modelo más capaz",
+                      "su flujo",
+                      "requisitos de arquitectura"
+                    ]
+                  }
+                },
+                {
+                  "id": "card-161",
+                  "concept": {
+                    "en": "Unattended autonomy and stopping conditions",
+                    "es": "Autonomía sin supervisión y condiciones de finalización"
+                  },
+                  "explanation": {
+                    "en": "An overnight agent needs explicit permission to perform safe, reversible actions without asking. Define a goal, verifiable checkpoints, maximum turns or budget, and a stop/report condition. Enforce approval for irreversible actions; if nobody can approve, pause or skip that branch safely. Removing tools alone does not clarify autonomy.",
+                    "es": "Un agente nocturno necesita autorización explícita para realizar acciones seguras y reversibles sin preguntar. Define objetivo, comprobaciones verificables, límite de turnos o presupuesto y cuándo detenerse e informar. Exige aprobación para acciones irreversibles; si nadie puede aprobar, pausa u omite esa rama de forma segura. Quitar herramientas no aclara por sí solo la autonomía."
+                  },
+                  "source": "https://www.anthropic.com/research/building-effective-agents",
+                  "highlights": {
+                    "en": [
+                      "safe, reversible actions",
+                      "maximum turns or budget",
+                      "approval for irreversible actions"
+                    ],
+                    "es": [
+                      "acciones seguras y reversibles",
+                      "límite de turnos o presupuesto",
+                      "aprobación para acciones irreversibles"
+                    ]
+                  }
+                },
+                {
+                  "id": "card-189",
+                  "concept": {
+                    "en": "Managed agents can use custom tools and private execution",
+                    "es": "Los agentes gestionados admiten herramientas propias y ejecución privada"
+                  },
+                  "explanation": {
+                    "en": "A managed service supplies the agent loop and can host the sandbox, reducing operational work at the cost of some control. Custom tools are not inherently forbidden: they may run via your client, worker or MCP server. If execution must stay in your VPC, choose a self-hosted execution environment and control egress; verify inference data flows separately.",
+                    "es": "Un servicio gestionado aporta el bucle y puede alojar el sandbox, reduciendo trabajo operativo a cambio de parte del control. Las herramientas propias no están necesariamente prohibidas: pueden ejecutarse en tu cliente, worker o servidor MCP. Si la ejecución debe quedar en tu VPC, elige un entorno autohospedado y controla tráfico saliente; comprueba por separado los flujos de inferencia."
+                  },
+                  "source": "https://platform.claude.com/docs/en/managed-agents/tools",
+                  "highlights": {
+                    "en": [
+                      "reducing operational work",
+                      "not inherently forbidden",
+                      "self-hosted execution environment"
+                    ],
+                    "es": [
+                      "reduciendo trabajo operativo",
+                      "no están necesariamente prohibidas",
+                      "entorno autohospedado"
+                    ]
+                  }
                 }
               ]
             },
@@ -1208,6 +1544,30 @@
                       "qué estado sobrevive al acabar una sesión",
                       "superó 40.000 «tokens»",
                       "acota la memoria deliberadamente"
+                    ]
+                  }
+                },
+                {
+                  "id": "card-162",
+                  "concept": {
+                    "en": "Persistent memory vs compaction and scratchpad",
+                    "es": "Memoria persistente frente a compactación y scratchpad"
+                  },
+                  "explanation": {
+                    "en": "Persistent memory stores curated facts across sessions, scoped to the correct user or project. Compaction compresses current context; prompt caching reuses prefix processing. A scratchpad externalises progress and plans so an agent can reload them after context loss. Update conflicting facts, remove stale entries and never store all turns blindly.",
+                    "es": "La memoria persistente guarda hechos seleccionados entre sesiones, limitados al usuario o proyecto correcto. Compaction comprime el contexto actual; prompt caching reutiliza el procesamiento del prefijo. Un scratchpad guarda progreso y planes fuera del contexto para recuperarlos si se pierden. Actualiza datos contradictorios, elimina obsoletos y no guardes todos los turnos indiscriminadamente."
+                  },
+                  "source": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+                  "highlights": {
+                    "en": [
+                      "across sessions",
+                      "scratchpad",
+                      "remove stale entries"
+                    ],
+                    "es": [
+                      "entre sesiones",
+                      "scratchpad",
+                      "elimina obsoletos"
                     ]
                   }
                 }
@@ -1492,6 +1852,30 @@
                   },
                   "id": "card-140",
                   "source": "https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration/486744/scorm/173ln01ww7hgd"
+                },
+                {
+                  "id": "card-170",
+                  "concept": {
+                    "en": "Claude Code session and headless commands",
+                    "es": "Comandos de sesión y modo headless de Claude Code"
+                  },
+                  "explanation": {
+                    "en": "Use claude -p for noninteractive automation; --output-format json or stream-json gives machine-readable output (check flags such as --verbose when required). --continue resumes recent work, --resume selects a session, /compact compresses context, and /clear starts with a clean conversation. These controls solve different problems; none removes permission enforcement.",
+                    "es": "Usa claude -p para automatización no interactiva; --output-format json o stream-json proporciona salida legible por máquina (comprueba flags como --verbose cuando se requiera). --continue retoma trabajo reciente, --resume elige sesión, /compact comprime contexto y /clear empieza una conversación limpia. Resuelven problemas distintos; ninguno elimina los controles de permisos."
+                  },
+                  "source": "https://code.claude.com/docs/en/cli-reference",
+                  "highlights": {
+                    "en": [
+                      "claude -p",
+                      "--resume",
+                      "/compact"
+                    ],
+                    "es": [
+                      "claude -p",
+                      "--resume",
+                      "/compact"
+                    ]
+                  }
                 }
               ],
               "id": "m3-claude-code-mcp-integration-02-permission-modes-human-gates",
@@ -1580,19 +1964,19 @@
                     "es": "«Hooks» PreToolUse y PostToolUse"
                   },
                   "explanation": {
-                    "en": "PreToolUse runs before a tool call and can block it: exit code 2 blocks and sends the reason on stderr as feedback the agent sees, while exit code 0 lets it proceed and only logs. PostToolUse runs after completion, so it cannot block; use it for formatting after edits, tests after changes, and audit logging of calls and parameters.",
-                    "es": "PreToolUse se ejecuta antes de una llamada a una herramienta y puede bloquearla: con salida 2 bloquea y envía el motivo por stderr como explicación que ve el agente; con salida 0 deja seguir y solo registra. PostToolUse se ejecuta al terminar, así que no puede bloquear; úsalo para formatear tras ediciones, probar tras cambios y registrar llamadas y parámetros para auditoría."
+                    "en": "PreToolUse runs before a tool: an exit code of 2 blocks the call and stderr supplies feedback; exit 0 does not block by itself and can also return supported structured hook output. PostToolUse runs after execution, so it cannot undo the original action; use it for formatting, tests and audit. Logging must be implemented explicitly; handle failed calls separately if required.",
+                    "es": "PreToolUse se ejecuta antes de la herramienta: el código de salida 2 bloquea la llamada y stderr aporta información; exit 0 no bloquea por sí solo y también permite devolver salida estructurada admitida por el hook. PostToolUse se ejecuta después, así que no puede deshacer la acción original; úsalo para formato, pruebas y auditoría. El registro debe implementarse explícitamente; trata las llamadas fallidas aparte si hace falta."
                   },
                   "highlights": {
                     "en": [
-                      "exit code 2 blocks",
-                      "exit code 0 lets it proceed and only logs",
-                      "so it cannot block"
+                      "exit code of 2 blocks",
+                      "cannot undo the original action",
+                      "Logging must be implemented explicitly"
                     ],
                     "es": [
-                      "con salida 2 bloquea",
-                      "con salida 0 deja seguir y solo registra",
-                      "no puede bloquear"
+                      "código de salida 2 bloquea",
+                      "no puede deshacer la acción original",
+                      "registro debe implementarse explícitamente"
                     ]
                   },
                   "id": "card-064",
@@ -1621,6 +2005,54 @@
                   },
                   "id": "card-066",
                   "source": "https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration/486744/scorm/173ln01ww7hgd"
+                },
+                {
+                  "id": "card-168",
+                  "concept": {
+                    "en": "CLAUDE.md scope and personal preferences",
+                    "es": "Ámbito de CLAUDE.md y preferencias personales"
+                  },
+                  "explanation": {
+                    "en": "Keep team conventions in the committed project instructions; personal preferences belong in user instructions such as ~/.claude/CLAUDE.md or local project instructions. Narrow file-specific instructions belong in Rules. Instruction files guide the model; they are not hard permission controls. Check /memory to inspect loaded instruction files.",
+                    "es": "Guarda las convenciones del equipo en las instrucciones compartidas del proyecto; las preferencias personales van en instrucciones de usuario como ~/.claude/CLAUDE.md o instrucciones locales. Las instrucciones específicas de archivos van en Rules. Los archivos de instrucciones guían al modelo; no son controles de permiso estrictos. Usa /memory para inspeccionar los archivos cargados."
+                  },
+                  "source": "https://code.claude.com/docs/en/memory",
+                  "highlights": {
+                    "en": [
+                      "team conventions",
+                      "personal preferences",
+                      "not hard permission controls"
+                    ],
+                    "es": [
+                      "convenciones del equipo",
+                      "preferencias personales",
+                      "no son controles de permiso estrictos"
+                    ]
+                  }
+                },
+                {
+                  "id": "card-169",
+                  "concept": {
+                    "en": "settings.json scopes and precedence",
+                    "es": "Ámbitos y precedencia de settings.json"
+                  },
+                  "explanation": {
+                    "en": "User settings in ~/.claude/settings.json are personal. Project .claude/settings.json is shared; .claude/settings.local.json is machine-specific. For ordinary scalar settings, managed policy outranks command-line, local, project and user settings in that order. Permission lists can merge; deny rules take precedence. Check the setting-specific exceptions rather than assuming all keys override.",
+                    "es": "La configuración ~/.claude/settings.json es personal. .claude/settings.json se comparte en el proyecto; .claude/settings.local.json es local. Para valores escalares habituales, la política gestionada prevalece sobre línea de comandos, local, proyecto y usuario, en ese orden. Las listas de permisos pueden combinarse; deny tiene prioridad. Comprueba las excepciones de cada ajuste en vez de asumir que todos se sobrescriben."
+                  },
+                  "source": "https://code.claude.com/docs/en/settings",
+                  "highlights": {
+                    "en": [
+                      "managed policy outranks",
+                      "Permission lists can merge",
+                      "deny rules take precedence"
+                    ],
+                    "es": [
+                      "política gestionada prevalece",
+                      "listas de permisos pueden combinarse",
+                      "deny tiene prioridad"
+                    ]
+                  }
                 }
               ],
               "id": "m3-claude-code-mcp-integration-03-durable-project-context",
@@ -1774,6 +2206,30 @@
                   },
                   "id": "card-072",
                   "source": "https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration/486744/scorm/173ln01ww7hgd"
+                },
+                {
+                  "id": "card-171",
+                  "concept": {
+                    "en": "Choose the right Claude Code extension",
+                    "es": "Elegir la extensión correcta de Claude Code"
+                  },
+                  "explanation": {
+                    "en": "Use a Skill for reusable instructions or workflows, a hook for an enforced lifecycle action, a Rule for file-scoped instructions, a subagent for isolated specialist work, and a plugin to distribute a collection. Custom slash commands expose user-invoked workflows; current Claude Code also exposes Skills as slash commands. MCP connects external capabilities rather than merely packaging instructions.",
+                    "es": "Usa Skill para instrucciones o workflows reutilizables, hook para una acción obligatoria del ciclo de vida, Rule para instrucciones por archivo, subagente para trabajo especializado aislado y plugin para distribuir un conjunto. Los comandos slash personalizados exponen workflows invocados por el usuario; Claude Code también expone Skills como comandos slash. MCP conecta capacidades externas, no solo instrucciones empaquetadas."
+                  },
+                  "source": "https://code.claude.com/docs/en/skills",
+                  "highlights": {
+                    "en": [
+                      "Skill for reusable instructions",
+                      "hook for an enforced lifecycle action",
+                      "plugin to distribute"
+                    ],
+                    "es": [
+                      "Skill para instrucciones",
+                      "hook para una acción obligatoria",
+                      "plugin para distribuir"
+                    ]
+                  }
                 }
               ],
               "id": "m3-claude-code-mcp-integration-04-packaging-workflows",
@@ -1879,6 +2335,54 @@
                   },
                   "id": "card-076",
                   "source": "https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/claude-code-mcp-integration/486744/scorm/173ln01ww7hgd"
+                },
+                {
+                  "id": "card-172",
+                  "concept": {
+                    "en": "MCP primitives: tools, resources and prompts",
+                    "es": "Primitivas MCP: tools, resources y prompts"
+                  },
+                  "explanation": {
+                    "en": "An MCP server can expose tools (callable operations), resources (addressable context or data) and prompts (reusable request templates). Example: a database server offers a query tool, schema resource and a report prompt. The MCP client discovers these capabilities; a resource is not automatically an executable tool.",
+                    "es": "Un servidor MCP puede exponer tools (operaciones invocables), resources (contexto o datos identificables) y prompts (plantillas reutilizables). Ejemplo: un servidor de base de datos ofrece una herramienta de consulta, un recurso con su esquema y un prompt de informe. El cliente MCP descubre estas capacidades; un recurso no es automáticamente una herramienta ejecutable."
+                  },
+                  "source": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/specification/2026-07-28/server/index.mdx",
+                  "highlights": {
+                    "en": [
+                      "callable operations",
+                      "addressable context or data",
+                      "reusable request templates"
+                    ],
+                    "es": [
+                      "operaciones invocables",
+                      "contexto o datos identificables",
+                      "plantillas reutilizables"
+                    ]
+                  }
+                },
+                {
+                  "id": "card-173",
+                  "concept": {
+                    "en": "Built-in tools, custom tools, Skills or MCP",
+                    "es": "Herramientas incorporadas, personalizadas, Skills o MCP"
+                  },
+                  "explanation": {
+                    "en": "Choose built-in tools for supported generic operations; custom tools for application-specific logic you control; Skills for procedural knowledge; MCP for capabilities shared across clients through a standard server. Decide based on execution location, ownership, authentication and maintenance. These mechanisms can coexist.",
+                    "es": "Elige herramientas incorporadas para operaciones genéricas admitidas; herramientas personalizadas para lógica propia; Skills para conocimiento de procedimientos; MCP para capacidades compartidas entre clientes mediante un servidor estándar. Decide por ubicación de ejecución, propiedad, autenticación y mantenimiento. Estos mecanismos pueden coexistir."
+                  },
+                  "source": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+                  "highlights": {
+                    "en": [
+                      "application-specific logic",
+                      "procedural knowledge",
+                      "shared across clients"
+                    ],
+                    "es": [
+                      "lógica propia",
+                      "conocimiento de procedimientos",
+                      "compartidas entre clientes"
+                    ]
+                  }
                 }
               ],
               "id": "m3-claude-code-mcp-integration-05-mcp-servers",
@@ -2179,6 +2683,30 @@
                       "entradas distintas de la demostración"
                     ]
                   }
+                },
+                {
+                  "id": "card-174",
+                  "concept": {
+                    "en": "Golden set vs holdout vs regression suite",
+                    "es": "Golden set, holdout y conjunto de regresión"
+                  },
+                  "explanation": {
+                    "en": "A golden set contains representative cases with trusted expected answers or criteria. A holdout reserves examples not used for prompt tuning; a regression suite catches previously fixed failures. These sets can overlap in purpose but should not leak answers into development. Track quality per case and add production failures deliberately.",
+                    "es": "Un golden set contiene casos representativos con respuestas esperadas fiables o criterios. Un holdout reserva ejemplos no usados para ajustar el prompt; un conjunto de regresión detecta fallos ya corregidos. Pueden coincidir en finalidad, pero no filtres respuestas al desarrollo. Registra calidad por caso y añade fallos de producción deliberadamente."
+                  },
+                  "source": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+                  "highlights": {
+                    "en": [
+                      "trusted expected answers",
+                      "not used for prompt tuning",
+                      "previously fixed failures"
+                    ],
+                    "es": [
+                      "respuestas esperadas fiables",
+                      "no usados para ajustar el prompt",
+                      "fallos ya corregidos"
+                    ]
+                  }
                 }
               ]
             },
@@ -2196,20 +2724,20 @@
                     "es": "Cuatro niveles de pruebas: unitarias, funcionales, integración y extremo a extremo"
                   },
                   "explanation": {
-                    "en": "Unit tests isolate one function, such as a parser or tool wrapper, and say nothing about how pieces fit. Functional tests check one Claude call returns the expected shape: fields, types, parseable response. Integration tests exercise the handoff seam between two components, such as retrieval into the model. End-to-end tests run the full user flow but cannot show where the break is. Each level catches failures the others miss.",
-                    "es": "Las pruebas unitarias aíslan una función, como un analizador o el adaptador de una herramienta, y no dicen cómo encajan las piezas. Las funcionales comprueban que una llamada a Claude devuelva la estructura esperada: campos, tipos y respuesta analizable. Las de integración ejercitan el traspaso entre dos componentes, como de la recuperación al modelo. Las de extremo a extremo recorren el flujo completo del usuario, pero no muestran dónde está el fallo. Cada nivel detecta fallos que otros no ven."
+                    "en": "Unit: isolate your parser or tool function and test format and values with fixtures. Functional: check the shape of one Claude call. Integration: verify the handoff between components. End-to-end: exercise the complete user flow. Eval: grade whether the model meets the intended task. A schema-valid but wrong amount can pass a format test and fail a code-graded eval.",
+                    "es": "Unit: aísla un parser o función de herramienta y prueba formato y valores con fixtures. Functional: comprueba la estructura de una llamada a Claude. Integration: verifica el traspaso entre componentes. End-to-end: recorre el flujo completo del usuario. Eval: puntúa si el modelo cumple la tarea. Una cantidad incorrecta con esquema válido puede superar la prueba de formato y fallar un eval mediante código."
                   },
                   "source": "https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security/486745/scorm/1twknqoor0w46",
                   "highlights": {
                     "en": [
-                      "Unit tests isolate one function",
-                      "handoff seam",
-                      "full user flow"
+                      "isolate your parser",
+                      "verify the handoff",
+                      "schema-valid but wrong amount"
                     ],
                     "es": [
-                      "pruebas unitarias aíslan una función",
-                      "traspaso entre dos componentes",
-                      "flujo completo del usuario"
+                      "aísla un parser",
+                      "verifica el traspaso",
+                      "cantidad incorrecta con esquema válido"
                     ]
                   }
                 },
@@ -2282,6 +2810,78 @@
                       "traza cuántas rondas de recuperación",
                       "datos concretos de un corpus estable",
                       "desajuste de coste y capacidad"
+                    ]
+                  }
+                },
+                {
+                  "id": "card-175",
+                  "concept": {
+                    "en": "Test scope vs grading method: two independent axes",
+                    "es": "Alcance de prueba y método de puntuación: dos ejes independientes"
+                  },
+                  "explanation": {
+                    "en": "A unit test can check format or exact values of an isolated tool without Claude. A functional test in this course checks one model response shape. A code-graded eval compares model output with known values; an LLM judge assesses open-ended quality. The same code assertion can be used in a test or an eval depending on what is being measured.",
+                    "es": "Una prueba unitaria puede comprobar formato o valores exactos de una herramienta aislada sin Claude. Una prueba funcional en este curso comprueba la estructura de una respuesta del modelo. Un eval mediante código compara la salida con valores conocidos; un juez LLM evalúa calidad abierta. La misma comprobación de código puede usarse en un test o eval según qué se mida."
+                  },
+                  "source": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+                  "highlights": {
+                    "en": [
+                      "without Claude",
+                      "one model response shape",
+                      "known values"
+                    ],
+                    "es": [
+                      "sin Claude",
+                      "estructura de una respuesta",
+                      "valores conocidos"
+                    ]
+                  }
+                },
+                {
+                  "id": "card-176",
+                  "concept": {
+                    "en": "Raw response vs parsed result and fixtures",
+                    "es": "Respuesta original frente a resultado procesado y fixtures"
+                  },
+                  "explanation": {
+                    "en": "Compare the original provider payload with your parsed result to isolate model failures from integration bugs. Store only permitted, redacted diagnostic data with retention controls. Use recorded or synthetic fixtures to test parsing, request construction, errors and retries without a live model call. Use live evals for model behavior.",
+                    "es": "Compara la respuesta original del proveedor con el resultado procesado para aislar fallos del modelo frente a errores de integración. Guarda solo datos de diagnóstico permitidos y redactados, con controles de retención. Usa fixtures registrados o sintéticos para probar parsing, construcción de solicitudes, errores y reintentos sin llamar al modelo. Usa evals reales para su comportamiento."
+                  },
+                  "source": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+                  "highlights": {
+                    "en": [
+                      "original provider payload",
+                      "integration bugs",
+                      "without a live model call"
+                    ],
+                    "es": [
+                      "respuesta original del proveedor",
+                      "errores de integración",
+                      "sin llamar al modelo"
+                    ]
+                  }
+                },
+                {
+                  "id": "card-177",
+                  "concept": {
+                    "en": "Diagnose failures before selecting a remedy",
+                    "es": "Diagnosticar fallos antes de elegir una solución"
+                  },
+                  "explanation": {
+                    "en": "Hallucination: unsupported claim, improve grounding and evidence checks. Under-acting: needed tool never used, inspect descriptions and permissions. Format drift: valid content in wrong structure, strengthen schema. Context loss: earlier state missing, inspect compaction or retrieval. Inconsistency: repeated outputs disagree, evaluate properties and sample multiple runs. A refusal requires handling, not blind retries.",
+                    "es": "Alucinación: afirmación sin respaldo, mejora grounding y comprobación de evidencia. Under-acting: no se usa una herramienta necesaria, revisa descripciones y permisos. Format drift: contenido válido con estructura incorrecta, refuerza esquema. Pérdida de contexto: falta estado previo, revisa compactación o retrieval. Inconsistencia: salidas repetidas discrepan, evalúa propiedades y varias ejecuciones. Un rechazo requiere gestión, no reintentos ciegos."
+                  },
+                  "source": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+                  "highlights": {
+                    "en": [
+                      "Under-acting",
+                      "Format drift",
+                      "Context loss"
+                    ],
+                    "es": [
+                      "Under-acting",
+                      "Format drift",
+                      "Pérdida de contexto"
                     ]
                   }
                 }
@@ -2485,6 +3085,54 @@
                       "puntuación medida"
                     ]
                   }
+                },
+                {
+                  "id": "card-178",
+                  "concept": {
+                    "en": "Rate limits, queues and backpressure",
+                    "es": "Límites de uso, colas y backpressure"
+                  },
+                  "explanation": {
+                    "en": "Provider limits protect shared service capacity, not fairness among your users. Enforce per-user quotas at your backend and limit concurrency and input/output tokens. Queue offline work to absorb bursts; backpressure slows or rejects new work when capacity is exhausted. Respect Retry-After and avoid unbounded queues or retries.",
+                    "es": "Los límites del proveedor protegen su capacidad compartida, no la equidad entre tus usuarios. Impón cuotas por usuario en el backend y limita concurrencia y tokens de entrada/salida. Encola trabajo diferido para absorber picos; backpressure ralentiza o rechaza trabajo nuevo al agotar capacidad. Respeta Retry-After y evita colas o reintentos sin límite."
+                  },
+                  "source": "https://platform.claude.com/docs/en/api/rate-limits",
+                  "highlights": {
+                    "en": [
+                      "per-user quotas",
+                      "backpressure",
+                      "Retry-After"
+                    ],
+                    "es": [
+                      "cuotas por usuario",
+                      "backpressure",
+                      "Retry-After"
+                    ]
+                  }
+                },
+                {
+                  "id": "card-179",
+                  "concept": {
+                    "en": "Degraded mode and safe retry behavior",
+                    "es": "Modo degradado y reintentos seguros"
+                  },
+                  "explanation": {
+                    "en": "Plan for provider outages before launch: timeouts, capped retries with jitter, circuit breaking where useful, a cached or non-AI fallback when suitable, clear user messaging and alerts. For tools with side effects, ensure idempotency or check whether the previous action succeeded before retrying; a network timeout does not prove that no write occurred.",
+                    "es": "Planifica caídas del proveedor antes del lanzamiento: timeouts, reintentos limitados con jitter, circuit breaker cuando convenga, alternativa en caché o sin IA si procede, mensajes claros y alertas. En herramientas con efectos externos, garantiza idempotencia o comprueba si la acción anterior tuvo éxito antes de reintentar; un timeout no demuestra que no haya habido escritura."
+                  },
+                  "source": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+                  "highlights": {
+                    "en": [
+                      "capped retries",
+                      "non-AI fallback",
+                      "idempotency"
+                    ],
+                    "es": [
+                      "reintentos limitados",
+                      "sin IA",
+                      "idempotencia"
+                    ]
+                  }
                 }
               ]
             },
@@ -2646,20 +3294,20 @@
                     "es": "«Prompt caching» para contexto repetido y riesgo de obsolescencia"
                   },
                   "explanation": {
-                    "en": "Prompt caching reuses a repeated context prefix to cut cost on later requests. It assumes cached content is still correct: a prefix reflecting changeable data may be stale for the cache lifetime, a consistency window the use case must tolerate. A fixed system prompt and stable tool schema have nothing to go stale, making them safe, high-value cache targets.",
-                    "es": "El «prompt caching» reutiliza un prefijo de contexto repetido para bajar el coste de solicitudes posteriores. Presupone que lo guardado sigue siendo correcto: un prefijo con datos cambiantes puede quedar obsoleto durante la vida de la caché, un intervalo de desactualización que el caso debe tolerar. Un «system prompt» fijo y un esquema de herramienta estable no caducan, así que son objetivos seguros y valiosos para la caché."
+                    "en": "Prompt caching reuses the processing of an exact input prefix, not an earlier answer. A changed prefix misses the cache; a new request can therefore use updated data immediately. Staleness arises if your application keeps sending an old document or cached retrieval result. Cache stable instructions and tool schemas; refresh changing facts according to their real freshness requirements.",
+                    "es": "Prompt caching reutiliza el procesamiento de un prefijo de entrada exacto, no una respuesta anterior. Un prefijo modificado no coincide con la caché; una solicitud nueva puede utilizar datos actualizados de inmediato. La obsolescencia aparece si tu aplicación sigue enviando un documento antiguo o resultados de recuperación desactualizados. Cachea instrucciones y esquemas estables; actualiza datos variables según sus necesidades de frescura."
                   },
-                  "source": "https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/production-engineering-evals-security/486745/scorm/1twknqoor0w46",
+                  "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
                   "highlights": {
                     "en": [
-                      "repeated context prefix",
-                      "may be stale",
-                      "fixed system prompt"
+                      "exact input prefix",
+                      "not an earlier answer",
+                      "application keeps sending an old document"
                     ],
                     "es": [
-                      "prefijo de contexto repetido",
-                      "puede quedar obsoleto",
-                      "«system prompt» fijo"
+                      "prefijo de entrada exacto",
+                      "no una respuesta anterior",
+                      "sigue enviando un documento antiguo"
                     ]
                   }
                 },
@@ -2708,6 +3356,78 @@
                       "«subagents» en paralelo",
                       "quince veces el coste en «tokens»",
                       "triplicar la factura"
+                    ]
+                  }
+                },
+                {
+                  "id": "card-180",
+                  "concept": {
+                    "en": "Layered prompt caching: separate change frequencies",
+                    "es": "Prompt caching por capas: separar ritmos de cambio"
+                  },
+                  "explanation": {
+                    "en": "Place one breakpoint after stable tools and system instructions, another after a customer policy that changes occasionally, and keep the unique question after them. A cache entry matches the exact prefix up to its breakpoint; changing the policy can miss the second cache while preserving the first. Extending TTL cannot fix a unique prefix.",
+                    "es": "Pon un breakpoint tras herramientas e instrucciones estables, otro tras una política de cliente que cambia ocasionalmente y deja la pregunta única después. La caché coincide con el prefijo exacto hasta su breakpoint; cambiar la política puede invalidar la segunda caché y conservar la primera. Ampliar TTL no arregla un prefijo único."
+                  },
+                  "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+                  "highlights": {
+                    "en": [
+                      "exact prefix",
+                      "preserving the first",
+                      "unique prefix"
+                    ],
+                    "es": [
+                      "prefijo exacto",
+                      "conservar la primera",
+                      "prefijo único"
+                    ]
+                  }
+                },
+                {
+                  "id": "card-181",
+                  "concept": {
+                    "en": "Rolling cache checkpoints and hit diagnosis",
+                    "es": "Checkpoints de caché móviles y diagnóstico de aciertos"
+                  },
+                  "explanation": {
+                    "en": "For a growing conversation, keep a breakpoint near the stable history and advance it as new complete blocks arrive; automatic caching can help where supported. Explicit breakpoints can keep prior writes within the 20-block lookback. Diagnose misses via cache-read and cache-creation token counters, prefix changes, expiry and minimum length.",
+                    "es": "En una conversación creciente, mantén un breakpoint cerca del historial estable y avánzalo al llegar bloques completos; la caché automática puede ayudar si se admite. Los breakpoints explícitos pueden mantener escrituras anteriores dentro de la búsqueda retrospectiva de 20 bloques. Diagnostica fallos con contadores de lectura y creación, cambios de prefijo, caducidad y longitud mínima."
+                  },
+                  "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+                  "highlights": {
+                    "en": [
+                      "advance it",
+                      "20-block lookback",
+                      "cache-read and cache-creation"
+                    ],
+                    "es": [
+                      "avánzalo",
+                      "20 bloques",
+                      "contadores de lectura y creación"
+                    ]
+                  }
+                },
+                {
+                  "id": "card-182",
+                  "concept": {
+                    "en": "Quantify cache savings from actual usage",
+                    "es": "Calcular ahorro de caché con el uso real"
+                  },
+                  "explanation": {
+                    "en": "Example with hypothetical rates: 10,000 stable tokens reused 10 times, a write at 1.25x and nine reads at 0.1x cost 21,500 base-input-token equivalents instead of 100,000, saving 78.5% on that prefix. Dynamic input and output still cost separately. Use the real model pricing, not a universal multiplier.",
+                    "es": "Ejemplo con tarifas hipotéticas: 10.000 tokens estables usados 10 veces, una escritura a 1,25x y nueve lecturas a 0,1x cuestan el equivalente a 21.500 tokens base de entrada en vez de 100.000, ahorrando 78,5% en ese prefijo. Entrada dinámica y salida se cobran aparte. Usa las tarifas reales del modelo, no un multiplicador universal."
+                  },
+                  "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+                  "highlights": {
+                    "en": [
+                      "hypothetical rates",
+                      "saving 78.5%",
+                      "real model"
+                    ],
+                    "es": [
+                      "tarifas hipotéticas",
+                      "ahorrando 78,5%",
+                      "tarifas reales"
                     ]
                   }
                 }
@@ -2837,6 +3557,30 @@
                       "residencia de datos",
                       "registro de auditoría",
                       "no está garantizada para todo modelo"
+                    ]
+                  }
+                },
+                {
+                  "id": "card-183",
+                  "concept": {
+                    "en": "Server-side proxy, workspace keys and admin keys",
+                    "es": "Proxy de backend, claves de workspace y claves de administración"
+                  },
+                  "explanation": {
+                    "en": "Never embed an Anthropic key in a browser, mobile bundle or prompt. Your authenticated backend calls Claude and enforces user quotas. Use a developer key with appropriate workspace scope for inference, not an Admin API key for organisation management. Separate environments, rotate exposed keys, and monitor use.",
+                    "es": "Nunca incrustes una clave de Anthropic en el navegador, app móvil o prompt. Tu backend autenticado llama a Claude e impone cuotas de usuario. Usa una clave de desarrollador con ámbito de workspace adecuado para inferencia, no una Admin API key para gestionar la organización. Separa entornos, rota claves expuestas y monitoriza su uso."
+                  },
+                  "source": "https://platform.claude.com/docs/en/manage-claude/api-keys",
+                  "highlights": {
+                    "en": [
+                      "authenticated backend",
+                      "workspace scope",
+                      "Admin API key"
+                    ],
+                    "es": [
+                      "backend autenticado",
+                      "ámbito de workspace",
+                      "Admin API key"
                     ]
                   }
                 }
@@ -3040,6 +3784,30 @@
                   },
                   "id": "card-153",
                   "source": "https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution/486746/scorm/1gpfepjydcsjm"
+                },
+                {
+                  "id": "card-184",
+                  "concept": {
+                    "en": "Runbook vs README vs architecture diagram",
+                    "es": "Runbook frente a README y diagrama de arquitectura"
+                  },
+                  "explanation": {
+                    "en": "An accelerator is the reusable working package. A README explains onboarding and adaptation; a diagram explains components and data flow. A runbook is prepared before deployment and tells the operator how to deploy, roll back, monitor, fix known failures, escalate incidents and rotate credentials. It should work without its original author.",
+                    "es": "Un acelerador es el paquete funcional reutilizable. El README explica primeros pasos y adaptación; el diagrama explica componentes y flujos. El runbook se prepara antes del despliegue e indica al operador cómo desplegar, revertir, monitorizar, resolver fallos conocidos, escalar incidencias y rotar credenciales. Debe servir sin su autor original."
+                  },
+                  "source": "https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution/486746/scorm/1gpfepjydcsjm",
+                  "highlights": {
+                    "en": [
+                      "prepared before deployment",
+                      "deploy, roll back, monitor",
+                      "without its original author"
+                    ],
+                    "es": [
+                      "antes del despliegue",
+                      "desplegar, revertir, monitorizar",
+                      "sin su autor original"
+                    ]
+                  }
                 }
               ],
               "id": "m5-accelerators-ip-contribution-02-packaging-for-reuse",
@@ -3290,23 +4058,23 @@
                     "es": "Un alias de modelo se mueve; un ID fijado fija la versión publicada"
                   },
                   "explanation": {
-                    "en": "An alias such as opus or sonnet resolves to a recommended version that moves over time and can differ by platform. A pinned full model ID is a fixed snapshot. Shipping on the alias lets an upstream advance change output shape with no app change and no prior version to roll back to, so pin the full ID and retain the previous snapshot.",
-                    "es": "Un alias como opus o sonnet apunta a una versión recomendada que cambia con el tiempo y puede variar según la plataforma. Un ID de modelo completo fijado es una versión concreta e inmutable. Desplegar con el alias permite que una actualización cambie el formato de la salida sin tocar la aplicación y sin versión anterior a la que volver; fija el ID completo y conserva la versión previa."
+                    "en": "Pin a model ID to a specific released snapshot and record it with the prompt version. Some older convenience aliases can move; a date-free ID is not necessarily a floating alias (newer Claude IDs can be pinned without dates). Check the official mapping for the chosen platform. Pinning prevents silent version changes, not non-determinism or eventual model retirement.",
+                    "es": "Fija un ID de modelo a una versión publicada concreta y regístralo junto con la versión del prompt. Algunos alias de conveniencia antiguos pueden cambiar; un ID sin fecha no es necesariamente flotante (los IDs nuevos de Claude pueden estar fijados sin fecha). Comprueba el mapa oficial de tu plataforma. Fijar versión evita cambios silenciosos, no el no determinismo ni la futura retirada del modelo."
                   },
                   "highlights": {
                     "en": [
-                      "alias such as opus or sonnet",
-                      "pinned full model ID is a fixed snapshot",
-                      "no prior version to roll back to"
+                      "older convenience aliases can move",
+                      "not necessarily a floating alias",
+                      "not non-determinism"
                     ],
                     "es": [
-                      "alias como opus o sonnet",
-                      "ID de modelo completo fijado",
-                      "sin versión anterior a la que volver"
+                      "alias de conveniencia antiguos pueden cambiar",
+                      "no es necesariamente flotante",
+                      "no el no determinismo"
                     ]
                   },
                   "id": "card-127",
-                  "source": "https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution/486746/scorm/1gpfepjydcsjm"
+                  "source": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions"
                 },
                 {
                   "concept": {
@@ -3331,6 +4099,78 @@
                   },
                   "id": "card-128",
                   "source": "https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution/486746/scorm/1gpfepjydcsjm"
+                },
+                {
+                  "id": "card-185",
+                  "concept": {
+                    "en": "Prompt versioning and complete rollback",
+                    "es": "Versionado de prompts y rollback completo"
+                  },
+                  "explanation": {
+                    "en": "Version developer-authored system prompts and user-message templates with application releases, not each user’s actual input. Record the active prompt, model and release identifiers with each response. A rollback must restore the known-good code and relevant prompt, model and configuration versions; changing code alone may leave the broken behavior active.",
+                    "es": "Versiona los system prompts y plantillas de mensajes de usuario escritos por desarrolladores junto con las versiones de la aplicación, no cada entrada real del usuario. Registra los IDs activos de prompt, modelo y versión con cada respuesta. Un rollback debe restaurar código estable y versiones pertinentes de prompt, modelo y configuración; revertir solo código puede mantener el fallo."
+                  },
+                  "source": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+                  "highlights": {
+                    "en": [
+                      "user-message templates",
+                      "not each user",
+                      "restore the known-good code"
+                    ],
+                    "es": [
+                      "plantillas de mensajes de usuario",
+                      "no cada entrada real",
+                      "restaurar código estable"
+                    ]
+                  }
+                },
+                {
+                  "id": "card-186",
+                  "concept": {
+                    "en": "CI eval gate, canary and feature flag",
+                    "es": "Control de evals en CI, canary y feature flag"
+                  },
+                  "explanation": {
+                    "en": "Run deterministic tests and regression evals in CI before release. Deploy behind a feature flag, expose a small traffic slice (canary), measure quality, p95 latency, cost and errors, then ramp up or roll back. Offline evals and production canaries are complementary; a passing demo is not release evidence.",
+                    "es": "Ejecuta pruebas deterministas y evals de regresión en CI antes de publicar. Despliega detrás de una feature flag, expón una pequeña parte del tráfico (canary), mide calidad, latencia p95, coste y errores, y amplía o revierte. Los evals offline y canaries de producción se complementan; una demo correcta no es evidencia suficiente para publicar."
+                  },
+                  "source": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+                  "highlights": {
+                    "en": [
+                      "regression evals in CI",
+                      "small traffic slice",
+                      "ramp up or roll back"
+                    ],
+                    "es": [
+                      "evals de regresión en CI",
+                      "pequeña parte del tráfico",
+                      "amplía o revierte"
+                    ]
+                  }
+                },
+                {
+                  "id": "card-187",
+                  "concept": {
+                    "en": "Configuration vs code and dependency pinning",
+                    "es": "Configuración frente a código y dependencias fijadas"
+                  },
+                  "explanation": {
+                    "en": "Put environment-specific endpoints, pinned model IDs, permissions, feature flags and secret references in configuration. Keep business logic in code and secret values in secure storage. Pin plugin and library versions, review updates and run tests: unpinned dependencies can silently change behavior or introduce new security risks.",
+                    "es": "Pon endpoints por entorno, IDs fijados de modelos, permisos, feature flags y referencias a secretos en configuración. Mantén lógica de negocio en código y valores secretos en almacenamiento seguro. Fija versiones de plugins y librerías, revisa actualizaciones y prueba: dependencias sin fijar pueden cambiar el comportamiento en silencio o introducir riesgos de seguridad."
+                  },
+                  "source": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+                  "highlights": {
+                    "en": [
+                      "secret references",
+                      "business logic in code",
+                      "Pin plugin and library versions"
+                    ],
+                    "es": [
+                      "referencias a secretos",
+                      "lógica de negocio en código",
+                      "Fija versiones de plugins y librerías"
+                    ]
+                  }
                 }
               ],
               "id": "m5-accelerators-ip-contribution-05-deployment-versioning",
@@ -3364,6 +4204,30 @@
                   },
                   "id": "card-152",
                   "source": "https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution/486746/scorm/1gpfepjydcsjm"
+                },
+                {
+                  "id": "card-188",
+                  "concept": {
+                    "en": "Platform portability through a single adapter",
+                    "es": "Portabilidad entre plataformas mediante un adaptador"
+                  },
+                  "explanation": {
+                    "en": "Separate client creation, credentials, endpoints, model-ID mapping and supported feature checks from business logic. A switch of provider should mainly change configuration and the adapter, not every call site. Where a needed feature is absent, implement an explicit alternative or reject that platform; portability does not imply feature parity.",
+                    "es": "Separa creación de cliente, credenciales, endpoints, correspondencias de IDs y comprobaciones de funciones admitidas de la lógica de negocio. Cambiar proveedor debería modificar configuración y adaptador, no cada llamada. Si falta una función necesaria, ofrece una alternativa explícita o descarta esa plataforma; portabilidad no implica paridad de funciones."
+                  },
+                  "source": "https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations/accelerators-ip-contribution/486746/scorm/1gpfepjydcsjm",
+                  "highlights": {
+                    "en": [
+                      "client creation",
+                      "model-ID mapping",
+                      "does not imply feature parity"
+                    ],
+                    "es": [
+                      "creación de cliente",
+                      "correspondencias de IDs",
+                      "no implica paridad de funciones"
+                    ]
+                  }
                 }
               ],
               "id": "m5-accelerators-ip-contribution-06-comparing-platforms",
